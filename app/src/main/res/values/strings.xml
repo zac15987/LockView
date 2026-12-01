@@ -10,7 +10,6 @@
     <string name="menu">Menu</string>
     <string name="failed_to_load_image">Failed to load image</string>
     <string name="failed_to_load_shared_image">Couldn\'t open the shared image</string>
-    <string name="donate">Donate</string>
     
     <!-- Lock/Unlock Messages -->
     <string name="image_locked_message">Image locked 🔒\nLock and unlock your device screen to unlock the image</string>
@@ -54,10 +53,6 @@
     <string name="locked_controls_enabled">Allow gestures when locked</string>
     <string name="locked_controls_disabled">Block gestures when locked</string>
 
-    <!-- Donation -->
-    <string name="choose_donation_method">Choose Donation Method</string>
-    <string name="paypal">PayPal</string>
-    <string name="kofi">Ko-fi</string>
     
     <!-- About Dialog -->
     <string name="about">About</string>

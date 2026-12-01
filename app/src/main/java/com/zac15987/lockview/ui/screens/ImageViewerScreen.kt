@@ -2,7 +2,6 @@ package com.zac15987.lockview.ui.screens
 
 import android.content.Context
 import android.content.ContextWrapper
-import android.content.Intent
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -33,7 +32,6 @@ import com.zac15987.lockview.R
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.zac15987.lockview.data.DonationOption
 import com.zac15987.lockview.data.language.LanguagePreference
 import com.zac15987.lockview.data.lockedcontrols.LockedControlsPreference
 import com.zac15987.lockview.data.panrange.PanRangeRepository
@@ -70,7 +68,6 @@ fun ImageViewerScreen(
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showLockSettingsDialog by remember { mutableStateOf(false) }
     var showPanRangeDialog by remember { mutableStateOf(false) }
-    var showDonationDialog by remember { mutableStateOf(false) }
     
     // Handle system bars visibility based on lock state
     LaunchedEffect(state.areSystemBarsHidden) {
@@ -365,13 +362,6 @@ fun ImageViewerScreen(
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text(stringResource(R.string.donate)) },
-                        onClick = {
-                            showMenu = false
-                            showDonationDialog = true
-                        }
-                    )
-                    DropdownMenuItem(
                         text = { Text(stringResource(R.string.about)) },
                         onClick = {
                             showMenu = false
@@ -587,42 +577,6 @@ fun ImageViewerScreen(
             confirmButton = {
                 TextButton(onClick = { showPanRangeDialog = false }) {
                     Text(stringResource(R.string.close))
-                }
-            }
-        )
-    }
-
-    // Donation selection dialog
-    if (showDonationDialog) {
-        AlertDialog(
-            onDismissRequest = { showDonationDialog = false },
-            title = { Text(stringResource(R.string.choose_donation_method)) },
-            text = {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    DonationOption.all().forEach { option ->
-                        OutlinedButton(
-                            onClick = {
-                                showDonationDialog = false
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(option.url))
-                                try {
-                                    context.startActivity(intent)
-                                } catch (e: Exception) {
-                                    viewModel.setError("No browser available")
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(stringResource(option.displayNameResId))
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showDonationDialog = false }) {
-                    Text(stringResource(R.string.cancel))
                 }
             }
         )
