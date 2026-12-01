@@ -10,6 +10,7 @@
     <string name="menu">Menu</string>
     <string name="failed_to_load_image">Failed to load image</string>
     <string name="failed_to_load_shared_image">Couldn\'t open the shared image</string>
+    <string name="no_image_picker">No app found for picking images. Make sure the system Files app is enabled.</string>
     
     <!-- Lock/Unlock Messages -->
     <string name="image_locked_message">Image locked 🔒\nLock and unlock your device screen to unlock the image</string>

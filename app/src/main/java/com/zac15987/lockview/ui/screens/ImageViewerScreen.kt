@@ -1,5 +1,6 @@
 package com.zac15987.lockview.ui.screens
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.ContextWrapper
 import android.net.Uri
@@ -84,11 +85,31 @@ fun ImageViewerScreen(
     val failedToLoadImageText = stringResource(R.string.failed_to_load_image)
     val imageLockedMessage = stringResource(R.string.image_locked_message)
     
-    val imagePicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri: Uri? ->
+    val noImagePickerText = stringResource(R.string.no_image_picker)
+    val onImagePicked: (Uri?) -> Unit = { uri ->
         if (uri != null) {
             viewModel.setImageUri(uri)
+        }
+    }
+    val imagePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+        onResult = onImagePicked
+    )
+    // Fallback for devices where the system file picker (DocumentsUI) is missing or disabled,
+    // so nothing handles ACTION_OPEN_DOCUMENT; gallery apps usually handle ACTION_GET_CONTENT
+    val legacyImagePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent(),
+        onResult = onImagePicked
+    )
+    val launchImagePicker = {
+        try {
+            imagePicker.launch(arrayOf("image/*"))
+        } catch (e: ActivityNotFoundException) {
+            try {
+                legacyImagePicker.launch("image/*")
+            } catch (e: ActivityNotFoundException) {
+                viewModel.setError(noImagePickerText)
+            }
         }
     }
 
@@ -229,7 +250,7 @@ fun ImageViewerScreen(
             FloatingActionButton(
                 onClick = {
                     if (!state.isLocked) {
-                        imagePicker.launch(arrayOf("image/*"))
+                        launchImagePicker()
                     }
                 },
                 modifier = Modifier
