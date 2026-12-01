@@ -1,0 +1,11 @@
+<en-US>
+v1.5.1
+
+• CHANGE: Removed the Donate option from the menu. LockView stays free, with no ads and no in-app purchases.
+
+</en-US>
+<zh-TW>
+v1.5.1
+
+• 變更：移除選單中的「捐贈」選項。LockView 維持免費，沒有廣告，也沒有應用程式內購買。
+</zh-TW>
