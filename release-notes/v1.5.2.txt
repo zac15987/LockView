@@ -1,0 +1,11 @@
+<en-US>
+v1.5.2
+
+• FIX: Tapping + no longer crashes on devices where the system Files app is disabled — LockView now falls back to your gallery app to pick an image.
+
+</en-US>
+<zh-TW>
+v1.5.2
+
+• 修正：在系統「檔案」應用程式被停用的裝置上，點擊 + 不再閃退 — LockView 現在會改用相簿應用程式來選取圖片。
+</zh-TW>
